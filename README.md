@@ -1,0 +1,129 @@
+<div align="center">
+
+# Contextify Studio
+
+**Turn a rough app idea into a project brief your AI coding tool can follow.**
+
+![Next.js 15](https://img.shields.io/badge/Next.js-15-151515?style=flat-square&logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-245998?style=flat-square&logo=typescript&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-17624C?style=flat-square&logo=supabase&logoColor=white)
+
+[See an example](#from-idea-to-files) · [Run locally](#quick-start) · [Backend guide](BACKEND.md)
+
+</div>
+
+## From idea to files
+
+> “I want a study planner that tells me what to revise before my next exam.”
+
+Should the planner work offline? Does it need accounts? What belongs in the first version? Contextify asks five questions, lets you edit the plan, and turns your decisions into a downloadable ZIP.
+
+```mermaid
+flowchart TD
+    A["Describe your idea"] --> B["Answer five questions"]
+    B --> C{"Ready to build?"}
+    C -->|Edit scope| B
+    C -->|Confirm| D["Generate and validate files"]
+    D --> E["Preview the ZIP contents"]
+    E --> F["Download for your coding tool"]
+    E -->|Change tool| G["Update instruction files"]
+    G --> E
+    style A fill:#143c34,color:#ffffff,stroke:#32896e
+    style F fill:#bff5db,color:#12352c,stroke:#32896e
+```
+
+Imagine you choose **one student, one device, no login**. Here’s how that choice carries through the files.
+
+| Inside the ZIP | Example instruction |
+| --- | --- |
+| `.context/PRD.md` | Show today’s revision tasks in order of exam date. Leave shared calendars out of v1. |
+| `.context/ARCHITECTURE.md` | Save the schedule in the browser so it works offline. |
+| `.context/TESTING.md` | Add a task, turn off the network, reload and check that the task is still there. |
+| `AGENTS.md` | Read the plan before coding. Keep the first version account-free. |
+
+**Switching coding tools?** Change the export target to get the matching instruction files without regenerating the plan.
+
+## Quick start
+
+Use **Node.js 24** and npm. These commands start the public landing page.
+
+```bash
+git clone https://github.com/shashankp14/Contextify.git
+cd Contextify
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). To sign in and generate files, follow the [Studio setup](#studio-setup) below.
+
+## Studio setup
+
+See [BACKEND.md](BACKEND.md) for provider configuration and the generation API. Email and Google accounts use Supabase Auth. The dashboard, Studio and API paths require a verified session. Run this version on a Next.js server with Node.js 24. Static hosting alone cannot run the authentication callback or middleware.
+
+### Configure authentication and storage
+
+1. Open the project folder. On macOS or Linux, copy `.env.example` to `.env.local` if it does not exist, then skip to step 3.
+2. On Windows, use PowerShell.
+
+   ```powershell
+   npm.cmd ci
+   if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+   ```
+
+3. Edit .env.local with the project URL and publishable key from your Supabase project. Use only the publishable key. Do not put a service role key, Google secret or database password here.
+
+   ```dotenv
+   NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_REPLACE_ME
+   ```
+
+4. In the Supabase SQL editor, run the contents of supabase/migrations/001_projects.sql and then supabase/migrations/002_generated_bundles.sql once on a fresh project. The migration assumes auth.users and auth.uid() exist. If public.projects already exists, compare the schema before applying changes.
+5. Enable email/password sign-in and allow new signups. Set the local site URL to http://localhost:3000 and allow the exact redirect URL http://localhost:3000/auth/callback/ including the final slash. Keep the email confirmation template pointed to Supabase's confirmation URL. When confirmation is enabled, open the email link in the browser that started signup.
+6. For Google, create a web OAuth client. In Google, register the redirect URI shown by the Supabase Google provider (typically https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback). In Supabase, enable Google and enter that client ID and secret. The Google redirect and the app redirect in step 5 serve different purposes.
+7. Run `npm run dev` (or `npm.cmd run dev` on Windows) and visit http://localhost:3000. Restart after changing .env.local. Without those settings the landing page works, sign-in is disabled and private pages redirect to login.
+
+<details>
+<summary><strong>Testing and production deployment</strong></summary>
+
+
+- In a private window, visit /dashboard/ and /studio/. Both should redirect to /login/.
+- Sign up, confirm if requested, refresh the dashboard and log out. Confirm a wrong password fails. Try Continue with Google and check the return to /dashboard/.
+- Run `npm.cmd test`, `npm.cmd run lint`, `npx.cmd tsc --noEmit` and `npm.cmd run build`. The database test uses isolated PostgreSQL via PGlite with a simulated auth schema. It never touches your project.
+- For production, set both public variables before building, configure the HTTPS site URL and its /auth/callback/ redirect, then use `npm.cmd run start` or a Next.js hosting platform. Rebuild after any public variable change.
+
+</details>
+
+## Generate from Studio
+
+1. Configure the Supabase settings and both migrations above. Set at least one eligible free provider key in .env.local using BACKEND.md. Restart the server after any change. Do not put provider keys in a browser or commit them.
+2. Sign in, open Studio, enter your idea and choose **Shape my idea**. This sends the idea to the AI intake service. Answer the five questions or keep their recommended choices.
+3. Choose **Review plan**. Review features, stack and non-goals. Stack can be edited directly when the question allows a custom choice. Otherwise use Back to select another option.
+4. Select **Build files**. This saves the reviewed specification and requests the real generation pipeline. If the service is unavailable, keep the draft and retry. A retry of an unchanged confirmed plan uses the same project ID. Changes to a confirmed specification create a new project on the next build.
+5. Preview, copy or download a ZIP. Switching coding tools changes the instruction files without a new model call. If another session changed the saved version, reload before exporting.
+
+Drafts and project history links are private to this browser profile and still use browser storage. Reopen a completed AI pack from Dashboard → History on the same device. The app retrieves its files from Supabase. Clearing browser data removes local history links. The Supabase project and bundle records remain. Avoid personal or confidential data. The public sample and older completed local packs retain their offline template reader.
+
+No credentials, live database connection or production build output are bundled.
+
+The six shadcn/ui components use the New York v4 registry with local import paths and Scenic styling. The project instructions and original Step 1 specification are included in AGENTS.md and .context/.
+
+<details>
+<summary><strong>Generation order and validation</strong></summary>
+
+The **Build files** button uses the sequential generator on new projects. Reopening a previously generated project preserves its files.
+
+1. PRD.md
+2. DECISIONS.md
+3. ARCHITECTURE.md
+4. DATA_MODEL.md
+5. SECURITY.md
+6. API_CONTRACT.md when the PRD specifies an API
+7. TESTING.md
+8. CONVENTIONS.md
+9. DESIGN_SYSTEM.md for products with a UI
+10. DEPLOYMENT.md for an explicit hosting choice in the confirmed Stack field
+11. AGENTS.md last
+
+The server infers API and UI flags from the reviewed project, then checks the PRD against the API flag. For a hosted project include the destination in Stack, for example “Next.js hosted on Vercel”. The four product questions plus reviewed scope form the decision card. The coding tool selects export adapters. Full direct dependencies and extracts from other accepted files go to each subsequent prompt. The ZIP stores specifications in .context/ with AGENTS.md in the root. Companion files follow the ordered specification list.
+
+Structural validation and repair run automatically. Set CONTEXTIFY_AUDIT=true in .env.local to add a model review after each generated document. It is off by default to conserve free quota. A failed run does not save partial files. Retrying a failed build starts the sequence again. Keep an existing .env.local private. No additional database migrations are needed for an existing Connected Studio installation with both migrations applied.
+
+</details>
