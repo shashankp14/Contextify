@@ -2,11 +2,13 @@
 
 # Contextify Studio
 
-**Turn a rough app idea into a project brief your AI coding tool can follow.**
+**An open-source PRD and AGENTS.md generator for AI coding assistants**
 
-![Next.js 15](https://img.shields.io/badge/Next.js-15-151515?style=flat-square&logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-245998?style=flat-square&logo=typescript&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-17624C?style=flat-square&logo=supabase&logoColor=white)
+Describe your app, answer five questions and review the plan. Download a ZIP with a product requirements document (PRD), architecture, tests to run and instructions for your coding tool.
 
-[See an example](#from-idea-to-files) · [Run locally](#quick-start) · [Backend guide](BACKEND.md)
+![Next.js 15](https://img.shields.io/badge/Next.js-15-151515?style=flat-square&logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-245998?style=flat-square&logo=typescript&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-17624C?style=flat-square&logo=supabase&logoColor=white) [![License MIT](https://img.shields.io/badge/License-MIT-17624C?style=flat-square)](LICENSE)
+
+[Example output](#from-idea-to-files) · [Try the sample](#quick-start) · [Supported tools](#coding-tool-exports) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
@@ -14,32 +16,30 @@
 
 > “I want a study planner that tells me what to revise before my next exam.”
 
-Should the planner work offline? Does it need accounts? What belongs in the first version? Contextify asks five questions, lets you edit the plan, and turns your decisions into a downloadable ZIP.
-
-```mermaid
-flowchart TD
-    A["Describe your idea"] --> B["Answer five questions"]
-    B --> C{"Ready to build?"}
-    C -->|Edit scope| B
-    C -->|Confirm| D["Generate and validate files"]
-    D --> E["Preview the ZIP contents"]
-    E --> F["Download for your coding tool"]
-    E -->|Change tool| G["Update instruction files"]
-    G --> E
-    style A fill:#143c34,color:#ffffff,stroke:#32896e
-    style F fill:#bff5db,color:#12352c,stroke:#32896e
-```
-
-Imagine you choose **one student, one device, no login**. Here’s how that choice carries through the files.
+A coding assistant might start by building user accounts and a cloud database. Say you choose **one student, one device, no login**. Here’s how that decision could show up across your project files.
 
 | Inside the ZIP | Example instruction |
 | --- | --- |
 | `.context/PRD.md` | Show today’s revision tasks in order of exam date. Leave shared calendars out of v1. |
-| `.context/ARCHITECTURE.md` | Save the schedule in the browser so it works offline. |
+| `.context/ARCHITECTURE.md` | Store the schedule locally so the student can work offline. |
 | `.context/TESTING.md` | Add a task, turn off the network, reload and check that the task is still there. |
 | `AGENTS.md` | Read the plan before coding. Keep the first version account-free. |
 
-**Switching coding tools?** Change the export target to get the matching instruction files without regenerating the plan.
+## Coding tool exports
+
+Use the same approved plan across tools. Switching the export target updates the instruction files without another AI request.
+
+| Coding assistant | Where to start |
+| --- | --- |
+| Codex and other agents that read AGENTS.md | `AGENTS.md` |
+| Cursor | `.cursor/rules/core.mdc` |
+| Claude Code | `CLAUDE.md` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Gemini CLI | `GEMINI.md` |
+
+Select **All tools** for a mixed team. Review the ZIP before merging it into an existing repository, especially if you already have agent instructions. Start your first session with `KICKOFF_PROMPT.txt`.
+
+[Inspect the export logic](src/lib/context-pack/export.ts) · [See which documents are generated](src/lib/sequence/order.ts)
 
 ## Quick start
 
@@ -52,13 +52,20 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). To sign in and generate files, follow the [Studio setup](#studio-setup) below.
+Open [localhost:3000](http://localhost:3000). Under **How it works**, select **Export**, choose a coding tool and click **Download sample**. This built-in example works without an account or an API key.
+
+To generate files from **your own idea**, complete the [Studio setup](#studio-setup). The configured AI providers receive your idea and answers. Keep secrets and private data out of the brief.
 
 ## Studio setup
+
+<details>
+<summary><strong>Set up Supabase, authentication and AI generation</strong></summary>
 
 See [BACKEND.md](BACKEND.md) for provider configuration and the generation API. Email and Google accounts use Supabase Auth. The dashboard, Studio and API paths require a verified session. Run this version on a Next.js server with Node.js 24. Static hosting alone cannot run the authentication callback or middleware.
 
 ### Configure authentication and storage
+
+For generation, set a server-side provider key such as `OPENROUTER_API_KEY` in `.env.local` before starting the server.
 
 1. Open the project folder. On macOS or Linux, copy `.env.example` to `.env.local` if it does not exist, then skip to step 3.
 2. On Windows, use PowerShell.
@@ -79,6 +86,8 @@ See [BACKEND.md](BACKEND.md) for provider configuration and the generation API. 
 5. Enable email/password sign-in and allow new signups. Set the local site URL to http://localhost:3000 and allow the exact redirect URL http://localhost:3000/auth/callback/ including the final slash. Keep the email confirmation template pointed to Supabase's confirmation URL. When confirmation is enabled, open the email link in the browser that started signup.
 6. For Google, create a web OAuth client. In Google, register the redirect URI shown by the Supabase Google provider (typically https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback). In Supabase, enable Google and enter that client ID and secret. The Google redirect and the app redirect in step 5 serve different purposes.
 7. Run `npm run dev` (or `npm.cmd run dev` on Windows) and visit http://localhost:3000. Restart after changing .env.local. Without those settings the landing page works, sign-in is disabled and private pages redirect to login.
+
+</details>
 
 <details>
 <summary><strong>Testing and production deployment</strong></summary>
@@ -127,3 +136,11 @@ The server infers API and UI flags from the reviewed project, then checks the PR
 Structural validation and repair run automatically. Set CONTEXTIFY_AUDIT=true in .env.local to add a model review after each generated document. It is off by default to conserve free quota. A failed run does not save partial files. Retrying a failed build starts the sequence again. Keep an existing .env.local private. No additional database migrations are needed for an existing Connected Studio installation with both migrations applied.
 
 </details>
+
+## Contributing
+
+Found a mismatch between a preview and a downloaded file? See the [contribution guide](CONTRIBUTING.md) for a quick way to reproduce it and the checks to run before a pull request.
+
+## License
+
+[MIT](LICENSE) · Copyright 2026 Contextify contributors
