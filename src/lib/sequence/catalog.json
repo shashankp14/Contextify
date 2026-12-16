@@ -1,0 +1,159 @@
+{
+  "PRD": {
+    "h": "PRD",
+    "sections": [
+      "Executive summary",
+      "Problem",
+      "Target users",
+      "Value proposition",
+      "Goals and success metrics",
+      "Non-goals",
+      "Core user journeys",
+      "Functional requirements",
+      "Error and edge case catalogue",
+      "API contracts",
+      "Non-functional requirements",
+      "Data model",
+      "Integrations",
+      "Security, privacy, compliance",
+      "Release plan",
+      "Risks",
+      "Decisions taken",
+      "Assumptions",
+      "Open questions"
+    ]
+  },
+  "DECISIONS": {
+    "h": "Decisions",
+    "sections": [
+      "How to use this file",
+      "Decision register",
+      "Why these defaults",
+      "Decisions not taken"
+    ]
+  },
+  "ARCHITECTURE": {
+    "h": "Architecture",
+    "sections": [
+      "System overview",
+      "Components",
+      "Component responsibilities",
+      "Data flow",
+      "Authentication and authorization boundary",
+      "Synchronous vs asynchronous paths",
+      "Deployment topology",
+      "Integration boundaries",
+      "Architectural invariants",
+      "Traceability",
+      "Decisions applied",
+      "Assumptions",
+      "Open questions"
+    ]
+  },
+  "DATA_MODEL": {
+    "h": "Data Model",
+    "sections": [
+      "Overview",
+      "Entities",
+      "Tenancy",
+      "PII inventory",
+      "Deletion and retention paths",
+      "State machines",
+      "Traceability",
+      "Assumptions",
+      "Open questions"
+    ]
+  },
+  "SECURITY": {
+    "h": "Security",
+    "sections": [
+      "Authentication model",
+      "Authorization model",
+      "Tenant isolation",
+      "Secrets handling",
+      "PII inventory",
+      "Retention and deletion",
+      "Compliance",
+      "Threats and mitigations",
+      "Traceability",
+      "Assumptions",
+      "Open questions"
+    ]
+  },
+  "API_CONTRACT": {
+    "h": "API Contract",
+    "sections": [
+      "Overview",
+      "Conventions",
+      "Endpoints",
+      "Error catalogue",
+      "Auth requirements per endpoint",
+      "Traceability",
+      "Assumptions",
+      "Open questions"
+    ]
+  },
+  "TESTING": {
+    "h": "Testing",
+    "sections": [
+      "Test strategy",
+      "What must be tested",
+      "Coverage thresholds",
+      "How to run tests",
+      "Test data strategy",
+      "Invariants to test",
+      "Traceability",
+      "Assumptions",
+      "Open questions"
+    ]
+  },
+  "CONVENTIONS": {
+    "h": "Conventions",
+    "sections": [
+      "Naming conventions",
+      "File placement",
+      "Formatting",
+      "Error handling patterns",
+      "Commit and PR conventions",
+      "Imports and module boundaries",
+      "Traceability",
+      "Assumptions"
+    ]
+  },
+  "DESIGN_SYSTEM": {
+    "h": "Design System",
+    "sections": [
+      "Design tokens",
+      "Component inventory",
+      "Layout rules",
+      "Accessibility rules",
+      "Interaction states",
+      "Traceability",
+      "Assumptions"
+    ]
+  },
+  "DEPLOYMENT": {
+    "h": "Deployment",
+    "sections": [
+      "Environments",
+      "Environment variables",
+      "Deploy process",
+      "Rollback procedure",
+      "Health checks",
+      "Traceability",
+      "Assumptions"
+    ]
+  },
+  "AGENTS": {
+    "h": "AGENTS",
+    "sections": [
+      "What this project is",
+      "Stack",
+      "Reading order",
+      "Project layout",
+      "Hard never-do rules",
+      "Commands",
+      "Where to find what"
+    ]
+  }
+}
