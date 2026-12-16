@@ -1,0 +1,31 @@
+name: Export problem
+description: Report a missing file or a difference between the preview and the ZIP.
+title: "[Export] "
+body:
+  - type: markdown
+    attributes:
+      value: Use a fictional idea. Leave out credentials, private project details and personal data.
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did you get the files?
+      options:
+        - GitHub sample
+        - Landing page sample
+        - Studio
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Coding tool and affected file
+      placeholder: Cursor, .cursor/rules/core.mdc
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How can we reproduce it?
+      description: Include the steps, what you expected and what you saw instead.
+    validations:
+      required: true

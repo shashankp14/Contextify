@@ -45,7 +45,7 @@ const chapters = [
   {
     tab: "Export",
     title: "Export your files.",
-    body: "Download five core files, a kickoff prompt and instructions for your coding tool.",
+    body: "Download five project files and one instruction file for your coding tool.",
     icon: FileArchive,
   },
 ];

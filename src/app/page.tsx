@@ -10,7 +10,7 @@ const faq = [
   ],
   [
     "How do I use the files?",
-    "Extract the ZIP into your project folder. Check for existing files before replacing anything. Ask your coding tool to read the instructions and follow the kickoff prompt in KICKOFF_PROMPT.txt.",
+    "Extract the ZIP into your project folder. Check for existing files before replacing anything. For the sample, start with AGENTS.md and TASKS.md. For a Studio export, use KICKOFF_PROMPT.txt.",
   ],
   [
     "Can I change the plan?",

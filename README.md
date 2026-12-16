@@ -1,22 +1,28 @@
 <div align="center">
 
+[![Contextify Studio homepage showing a focus timer project](docs/contextify.jpg)](docs/examples/focus-timer.md)
+
 # Contextify Studio
 
-**An open-source PRD and AGENTS.md generator for AI coding assistants**
+**Generate a PRD and AGENTS.md for your AI coding assistant.**
 
-Describe your app, answer five questions and review the plan. Download a ZIP with a product requirements document (PRD), architecture, tests to run and instructions for your coding tool.
+Describe an app, answer five questions and review the plan. Contextify turns your decisions into a ZIP of Markdown files covering product requirements, architecture, testing and coding instructions.
+
+**[Explore a real sample](docs/examples/focus-timer.md)** · **[Download the sample ZIP](https://raw.githubusercontent.com/shashankp14/Contextify/main/docs/examples/focus-timer.zip)** · **[Run locally](#quick-start)**
 
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-151515?style=flat-square&logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-245998?style=flat-square&logo=typescript&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-17624C?style=flat-square&logo=supabase&logoColor=white) [![License MIT](https://img.shields.io/badge/License-MIT-17624C?style=flat-square)](LICENSE)
 
-[Example output](#from-idea-to-files) · [Try the sample](#quick-start) · [Supported tools](#coding-tool-exports) · [Contribute](CONTRIBUTING.md)
-
 </div>
 
-## From idea to files
+## What goes into a context pack?
+
+The [focus timer sample](docs/examples/focus-timer.md) contains six files. Read the requirements, check how the app saves progress and follow the implementation checklist. No account or API key is needed to explore it.
+
+**Studio** generates a custom pack for your idea. Here’s an example of how a single decision shapes several files.
 
 > “I want a study planner that tells me what to revise before my next exam.”
 
-A coding assistant might start by building user accounts and a cloud database. Say you choose **one student, one device, no login**. Here’s how that decision could show up across your project files.
+A coding assistant might start by building user accounts and a cloud database. Say you choose **one student, one device, no login**.
 
 | Inside the ZIP | Example instruction |
 | --- | --- |
@@ -25,7 +31,7 @@ A coding assistant might start by building user accounts and a cloud database. S
 | `.context/TESTING.md` | Add a task, turn off the network, reload and check that the task is still there. |
 | `AGENTS.md` | Read the plan before coding. Keep the first version account-free. |
 
-## Coding tool exports
+## Studio exports for AI coding tools
 
 Use the same approved plan across tools. Switching the export target updates the instruction files without another AI request.
 
@@ -37,7 +43,7 @@ Use the same approved plan across tools. Switching the export target updates the
 | GitHub Copilot | `.github/copilot-instructions.md` |
 | Gemini CLI | `GEMINI.md` |
 
-Select **All tools** for a mixed team. Review the ZIP before merging it into an existing repository, especially if you already have agent instructions. Start your first session with `KICKOFF_PROMPT.txt`.
+Select **All tools** for a mixed team. Review the ZIP before merging it into an existing repository, especially if you already have agent instructions. For a Studio export, start your first session with `KICKOFF_PROMPT.txt`.
 
 [Inspect the export logic](src/lib/context-pack/export.ts) · [See which documents are generated](src/lib/sequence/order.ts)
 
@@ -139,7 +145,7 @@ Structural validation and repair run automatically. Set CONTEXTIFY_AUDIT=true in
 
 ## Contributing
 
-Found a mismatch between a preview and a downloaded file? See the [contribution guide](CONTRIBUTING.md) for a quick way to reproduce it and the checks to run before a pull request.
+[Report an export issue](https://github.com/shashankp14/Contextify/issues/new?template=export.yml) or suggest a fix. See the [contribution guide](CONTRIBUTING.md) for a quick way to reproduce it and the checks to run before a pull request.
 
 ## License
 
